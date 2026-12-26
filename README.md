@@ -8,20 +8,26 @@ Different CPU scheduling policies can produce different waiting times even when 
 
 The scheduler evaluates FCFS, shortest-job-first and round-robin execution. The comparison derives waiting and turnaround metrics. The independent shortest-remaining-time replay reduces the remaining burst one tick at a time, records completion and derives wait time for jobs available at startup.
 
+### Shortest-remaining-time execution
+
+The independent scheduler considers the supplied jobs available at startup and reduces the smallest remaining burst until all jobs complete.
+
 ```mermaid
 flowchart TD
-    A["Job bursts and quantum"]
-    B["Compare classic scheduling policies"]
-    C["Replay shortest remaining time"]
-    D["Waiting and turnaround report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Job IDs and burst lengths"] --> B{"All bursts positive?"}
+    B -->|No| X["Reject invalid job"]
+    B -->|Yes| C["Initialize remaining work and clock"]
+    C --> D{"Unfinished jobs remain?"}
+    D -->|No| I["Derive waiting time = completion minus burst"]
+    D -->|Yes| E["Choose job with smallest remaining burst"]
+    E --> F["Run one tick and decrement remaining burst"]
+    F --> G{"Job has no remaining work?"}
+    G -->|Yes| H["Record completion time"]
+    G -->|No| D
+    H --> D
+    I --> J["Calculate average waiting time"]
+    J --> K["Execution and waiting report"]
 ```
-
-The two branches use the same input. `scheduler_metrics.py` contributes its own findings to the report assembled by `policy_comparison.py`, so the results can be inspected side by side.
 
 ## Getting started
 
