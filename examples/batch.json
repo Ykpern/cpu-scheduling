@@ -1,0 +1,24 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "jobs": {
+        "A": 5,
+        "B": 2,
+        "C": 3
+      },
+      "quantum": 2
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "jobs": {
+        "A": 5,
+        "B": 2,
+        "C": 3
+      },
+      "quantum": 2
+    }
+  }
+]
